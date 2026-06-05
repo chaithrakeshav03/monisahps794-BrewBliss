@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+
+  <h2>Your Cart</h2>
+
+  <table class="table table-bordered mt-4">
+
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+    </tr>
+
+    <% let total = 0; %>
+
+    <% cart.forEach(item => {
+      total += item.price;
+    %>
+
+    <tr>
+      <td><%= item.name %></td>
+      <td>₹<%= item.price %></td>
+    </tr>
+
+    <% }) %>
+
+  </table>
+
+  <h4>Total: ₹<%= total %></h4>
+
+  <form action="/place-order" method="POST">
+
+    <input
+      type="text"
+      name="customerName"
+      class="form-control mt-3"
+      placeholder="Enter Your Name"
+      required
+    >
+
+    <button class="btn btn-success mt-3">
+      Place Order
+    </button>
+
+  </form>
+
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="hero">
+  <div>
+    <h1>Good Days Start With Coffee ☕</h1>
+    <p>Freshly brewed happiness everyday.</p>
+  </div>
+</div>
+
+<div class="container mt-5">
+
+  <h2 class="text-center mb-5">
+    Popular Coffees
+  </h2>
+
+  <div class="row">
+
+    <% coffees.forEach(coffee => { %>
+
+      <div class="col-md-3">
+
+        <div class="card coffee-card">
+
+          <img
+            src="<%= coffee.image %>"
+            class="card-img-top coffee-img"
+          >
+
+          <div class="card-body">
+
+            <h5><%= coffee.name %></h5>
+
+            <p>₹<%= coffee.price %></p>
+
+            <p><%= coffee.description %></p>
+
+            <form action="/add-to-cart" method="POST">
+
+              <input
+                type="hidden"
+                name="id"
+                value="<%= coffee._id %>"
+              >
+
+              <button class="btn btn-dark w-100">
+                Add To Cart
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>

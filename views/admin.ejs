@@ -1,0 +1,171 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+
+  <h1 class="mb-4">
+    Admin Dashboard
+  </h1>
+
+  <div class="row">
+
+    <div class="col-md-4">
+
+      <div class="dashboard-box">
+
+        <h3>Total Products</h3>
+
+        <h1><%= coffees.length %></h1>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+      <div class="dashboard-box">
+
+        <h3>Total Orders</h3>
+
+        <h1><%= orders.length %></h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h3>Add Coffee Product</h3>
+
+  <form action="/add-product" method="POST">
+
+    <input
+      type="text"
+      name="name"
+      class="form-control mb-2"
+      placeholder="Coffee Name"
+      required
+    >
+
+    <input
+      type="number"
+      name="price"
+      class="form-control mb-2"
+      placeholder="Price"
+      required
+    >
+
+    <input
+      type="text"
+      name="image"
+      class="form-control mb-2"
+      placeholder="Image URL"
+      required
+    >
+
+    <textarea
+      name="description"
+      class="form-control mb-2"
+      placeholder="Description"
+    ></textarea>
+
+    <button class="btn btn-dark">
+      Add Product
+    </button>
+
+  </form>
+
+  <hr>
+
+  <h3>Manage Products</h3>
+
+  <table class="table table-bordered">
+
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+
+    <% coffees.forEach(coffee => { %>
+
+      <tr>
+
+        <td><%= coffee.name %></td>
+
+        <td>₹<%= coffee.price %></td>
+
+        <td>
+
+          <form
+            action="/delete-product/<%= coffee._id %>"
+            method="POST"
+          >
+
+            <button class="btn btn-danger btn-sm">
+              Delete
+            </button>
+
+          </form>
+
+        </td>
+
+      </tr>
+
+    <% }) %>
+
+  </table>
+
+</div>
+
+<%- include('partials/footer') %>
+
+<hr>
+
+<h3 class="mt-5">Customer Orders</h3>
+
+<table class="table table-bordered mt-3">
+
+  <tr>
+    <th>Customer</th>
+    <th>Ordered Coffees</th>
+    <th>Total Amount</th>
+    <th>Status</th>
+  </tr>
+
+  <% orders.forEach(order => { %>
+
+    <tr>
+
+      <td>
+        <%= order.customerName %>
+      </td>
+
+      <td>
+
+        <% order.items.forEach(item => { %>
+
+          <div>
+            ☕ <%= item.name %>
+          </div>
+
+        <% }) %>
+
+      </td>
+
+      <td>
+        ₹<%= order.totalAmount %>
+      </td>
+
+      <td>
+        <span class="badge bg-success">
+          <%= order.status %>
+        </span>
+      </td>
+
+    </tr>
+
+  <% }) %>
+
+</table>

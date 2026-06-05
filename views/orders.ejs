@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+
+  <h2>My Orders</h2>
+
+  <% orders.forEach(order => { %>
+
+    <div class="card mt-3 p-3">
+      <h5>Customer: <%= order.customerName %></h5>
+      <p>Total Amount: ₹<%= order.totalAmount %></p>
+      <p>Status: <%= order.status %></p>
+    </div>
+
+  <% }) %>
+
+</div>
+
+<%- include('partials/footer') %>
